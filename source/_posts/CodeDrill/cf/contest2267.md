@@ -19,3 +19,4 @@ tags:
 > 26.11.13
 # D
 依旧惊人注意力才能发现的性质  
+{% post_link 'CodeDrill/题解/cf2267D题解' %} 
