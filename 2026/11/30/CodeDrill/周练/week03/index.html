@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/DNblog/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/DNblog/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/DNblog/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/DNblog/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/DNblog/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"dndimension.github.io","root":"/DNblog/","images":"/DNblog/images","scheme":"Muse","darkmode":true,"version":"8.27.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"}}</script><script src="/DNblog/js/config.js" defer></script>
+
+    <meta name="description" content="Mon   cf1354D 在线插入、删第k小的数 权值树状数组 注意IO吞吐量和读数据速度 注意数据总量在变化，取最大值域 以及查第k小的时候正确地累计前缀和，跳跃逻辑类似倍增LCA  cf2289C 重写 对于所有a[i]为最小值的区间，分类讨论计算贡献 以求左边界为例，维护单调栈栈顶为最左端第一个小于a[i]的位置，因此栈的a值单调减  cf1348C 分讨即可  cf1391D 容易注意">
+<meta property="og:type" content="article">
+<meta property="og:title" content="week03">
+<meta property="og:url" content="https://dndimension.github.io/DNblog/2026/11/30/CodeDrill/%E5%91%A8%E7%BB%83/week03/index.html">
+<meta property="og:site_name" content="DNblog">
+<meta property="og:description" content="Mon   cf1354D 在线插入、删第k小的数 权值树状数组 注意IO吞吐量和读数据速度 注意数据总量在变化，取最大值域 以及查第k小的时候正确地累计前缀和，跳跃逻辑类似倍增LCA  cf2289C 重写 对于所有a[i]为最小值的区间，分类讨论计算贡献 以求左边界为例，维护单调栈栈顶为最左端第一个小于a[i]的位置，因此栈的a值单调减  cf1348C 分讨即可  cf1391D 容易注意">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-11-30T13:10:29.000Z">
+<meta property="article:modified_time" content="2026-12-13T16:53:28.686Z">
+<meta property="article:author" content="DN">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://dndimension.github.io/DNblog/2026/11/30/CodeDrill/%E5%91%A8%E7%BB%83/week03/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"https://dndimension.github.io/DNblog/2026/11/30/CodeDrill/%E5%91%A8%E7%BB%83/week03/","path":"2026/11/30/CodeDrill/周练/week03/","title":"week03"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>week03 | DNblog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+<script src="/DNblog/js/utils.js" defer></script><script src="/DNblog/js/motion.js" defer></script><script src="/DNblog/js/sidebar.js" defer></script><script src="/DNblog/js/next-boot.js" defer></script>
+
+  
+
+
+
+
+
+
+  
+
+
+
+
+  
+
+  <script class="next-config" data-name="enableMath" type="application/json">false</script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" integrity="sha256-UF1fgpAiu3tPJN/uCqEUHNe7pnr+QR0SQDNfgglgtcM=" crossorigin="anonymous">
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/DNblog/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="Toggle navigation bar" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/DNblog/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">DNblog</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="Search" role="button">
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/DNblog/home/" rel="section"><i class="fa fa-home fa-fw"></i>Home</a></li><li class="menu-item menu-item-tags"><a href="/DNblog/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>Tags</a></li><li class="menu-item menu-item-categories"><a href="/DNblog/categories/" rel="section"><i class="fa fa-th fa-fw"></i>Categories</a></li><li class="menu-item menu-item-archives"><a href="/DNblog/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>Archives</a></li>
+  </ul>
+</nav>
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          Table of Contents
+        </li>
+        <li class="sidebar-nav-overview">
+          Overview
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#cf1354d"><span class="nav-number">1.</span> <span class="nav-text"> cf1354D</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#cf2289c"><span class="nav-number">2.</span> <span class="nav-text"> cf2289C</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#cf1348c"><span class="nav-number">3.</span> <span class="nav-text"> cf1348C</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#cf1391d"><span class="nav-number">4.</span> <span class="nav-text"> cf1391D</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#cf1526c2"><span class="nav-number">5.</span> <span class="nav-text"> cf1526C2</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#p1080"><span class="nav-number">6.</span> <span class="nav-text"> P1080</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#cf1490e"><span class="nav-number">7.</span> <span class="nav-text"> cf1490E</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#abc268f"><span class="nav-number">8.</span> <span class="nav-text"> abc268F</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#cf2274vp"><span class="nav-number">9.</span> <span class="nav-text"> cf2274(vp)</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#a"><span class="nav-number">9.1.</span> <span class="nav-text"> A</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#b"><span class="nav-number">9.2.</span> <span class="nav-text"> B</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#c"><span class="nav-number">9.3.</span> <span class="nav-text"> C</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#cf2274d"><span class="nav-number">10.</span> <span class="nav-text"> cf2274D</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#cf1365d"><span class="nav-number">11.</span> <span class="nav-text"> cf1365D</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#cf1398d"><span class="nav-number">12.</span> <span class="nav-text"> cf1398D</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#cf1915f"><span class="nav-number">13.</span> <span class="nav-text"> cf1915F</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#cf1442a"><span class="nav-number">14.</span> <span class="nav-text"> cf1442A</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#25%E6%96%B0%E7%94%9F%E8%B5%9B%E5%A4%8D%E7%9B%98"><span class="nav-number">15.</span> <span class="nav-text"> 25新生赛复盘</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#a-2"><span class="nav-number">15.1.</span> <span class="nav-text"> A</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#f"><span class="nav-number">15.2.</span> <span class="nav-text"> F</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#i"><span class="nav-number">15.3.</span> <span class="nav-text"> I</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#r"><span class="nav-number">15.4.</span> <span class="nav-text"> R</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#q"><span class="nav-number">15.5.</span> <span class="nav-text"> Q</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#m"><span class="nav-number">15.6.</span> <span class="nav-text"> M</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#cf2294"><span class="nav-number">16.</span> <span class="nav-text"> cf2294</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#a-3"><span class="nav-number">16.1.</span> <span class="nav-text"> A</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#b-2"><span class="nav-number">16.2.</span> <span class="nav-text"> B</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#c-2"><span class="nav-number">16.3.</span> <span class="nav-text"> C</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#cf2294d"><span class="nav-number">17.</span> <span class="nav-text"> cf2294D</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">DN</p>
+  <div class="site-description" itemprop="description">For Technical Learns</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/DNblog/archives/">
+          <span class="site-state-item-count">80</span>
+          <span class="site-state-item-name">posts</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/DNblog/categories/">
+        <span class="site-state-item-count">18</span>
+        <span class="site-state-item-name">categories</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/DNblog/tags/">
+        <span class="site-state-item-count">25</span>
+        <span class="site-state-item-name">tags</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="en">
+    <link itemprop="mainEntityOfPage" href="https://dndimension.github.io/DNblog/2026/11/30/CodeDrill/%E5%91%A8%E7%BB%83/week03/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/DNblog/images/avatar.gif">
+      <meta itemprop="name" content="DN">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="DNblog">
+      <meta itemprop="description" content="For Technical Learns">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="week03 | DNblog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          week03
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">Posted on</span>
+
+      <time title="Created: 2026-11-30 13:10:29" itemprop="dateCreated datePublished" datetime="2026-11-30T13:10:29+00:00">2026-11-30</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">Edited on</span>
+      <time title="Modified: 2026-12-13 16:53:28" itemprop="dateModified" datetime="2026-12-13T16:53:28+00:00">2026-12-13</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">In</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/DNblog/categories/CodeDrill/" itemprop="url" rel="index"><span itemprop="name">CodeDrill</span></a>
+        </span>
+          , 
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/DNblog/categories/CodeDrill/%E5%91%A8%E7%BB%83/" itemprop="url" rel="index"><span itemprop="name">周练</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>Mon</p>
+</blockquote>
+<h1 id="cf1354d"><a class="markdownIt-Anchor" href="#cf1354d"></a> cf1354D</h1>
+<p>在线插入、删第k小的数<br />
+权值树状数组<br />
+注意IO吞吐量和读数据速度<br />
+注意数据总量在变化，取最大值域<br />
+以及查第k小的时候正确地累计前缀和，跳跃逻辑类似倍增LCA</p>
+<h1 id="cf2289c"><a class="markdownIt-Anchor" href="#cf2289c"></a> cf2289C</h1>
+<p>重写<br />
+对于所有a[i]为最小值的区间，分类讨论计算贡献<br />
+以求左边界为例，维护单调栈栈顶为最左端第一个小于a[i]的位置，因此栈的a值单调减</p>
+<h1 id="cf1348c"><a class="markdownIt-Anchor" href="#cf1348c"></a> cf1348C</h1>
+<p>分讨即可</p>
+<h1 id="cf1391d"><a class="markdownIt-Anchor" href="#cf1391d"></a> cf1391D</h1>
+<p>容易注意到n,m大于3，总是不可行<br />
+令n=min(n,m),m=max(n,m)，且n为行数，m为列数<br />
+则对列可以用状态压缩，跑状压dp<br />
+注意不要忘记代表行的是m不是n</p>
+<blockquote>
+<p>Tue</p>
+</blockquote>
+<h1 id="cf1526c2"><a class="markdownIt-Anchor" href="#cf1526c2"></a> cf1526C2</h1>
+<p>反悔贪心<br />
+有点模板了</p>
+<a href="/DNblog/2026/12/01/CodeDrill/%E9%A2%98%E8%A7%A3/cf1526C2%E9%A2%98%E8%A7%A3/" title="cf1526C2题解">cf1526C2题解</a> 
+<h1 id="p1080"><a class="markdownIt-Anchor" href="#p1080"></a> P1080</h1>
+<p>考虑邻项的交换条件：<br />
+按邻项产生最小答案的顺序进行交换</p>
+<p>高精度蒸鹅心</p>
+<blockquote>
+<p>Wed</p>
+</blockquote>
+<h1 id="cf1490e"><a class="markdownIt-Anchor" href="#cf1490e"></a> cf1490E</h1>
+<p>水题防呆</p>
+<h1 id="abc268f"><a class="markdownIt-Anchor" href="#abc268f"></a> abc268F</h1>
+<p>邻项交换，much easier than P1080</p>
+<h1 id="cf2274vp"><a class="markdownIt-Anchor" href="#cf2274vp"></a> cf2274(vp)</h1>
+<p>难道要跳出2题周期律了吗</p>
+<h2 id="a"><a class="markdownIt-Anchor" href="#a"></a> A</h2>
+<p>模拟</p>
+<h2 id="b"><a class="markdownIt-Anchor" href="#b"></a> B</h2>
+<p>卡了<br />
+有点dp的感觉<br />
+<span class="katex"><span class="katex-mathml"><math><semantics><mrow><msub><mi>a</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">a_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.58056em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathdefault">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.31166399999999994em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>仍然不变，变的是<span class="katex"><span class="katex-mathml"><math><semantics><mrow><mo>±</mo><msub><mi>s</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">\pm s_{i-1}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.791661em;vertical-align:-0.208331em;"></span><span class="mord">±</span><span class="mord"><span class="mord mathdefault">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.311664em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathdefault mtight">i</span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.208331em;"><span></span></span></span></span></span></span></span></span></span>，同时维护两条路径的情况</p>
+<h2 id="c"><a class="markdownIt-Anchor" href="#c"></a> C</h2>
+<p>卡了，题目理解半天，虽然有简化的题意<br />
+check函数十分简单，看不会了<br />
+输出顺序，细节问题</p>
+<blockquote>
+<p>Thu</p>
+</blockquote>
+<h1 id="cf2274d"><a class="markdownIt-Anchor" href="#cf2274d"></a> cf2274D</h1>
+<a href="/DNblog/2026/12/03/CodeDrill/%E9%A2%98%E8%A7%A3/cf2274D%E9%A2%98%E8%A7%A3/" title="cf2274D题解">cf2274D题解</a> 
+<p>写的时候把p又当成连续的了，调半天，硬凑出变化的r才发现</p>
+<blockquote>
+<p>Fri</p>
+</blockquote>
+<h1 id="cf1365d"><a class="markdownIt-Anchor" href="#cf1365d"></a> cf1365D</h1>
+<p>bfs<br />
+由于路径比较诡异，一开始尝试递推生成，失败了. 还是老实用搜索<br />
+vis标记时机</p>
+<h1 id="cf1398d"><a class="markdownIt-Anchor" href="#cf1398d"></a> cf1398D</h1>
+<p>dp低垂果实</p>
+<h1 id="cf1915f"><a class="markdownIt-Anchor" href="#cf1915f"></a> cf1915F</h1>
+<p>写的时候还不清楚产生贡献的条件到底是是什么，加一些数减一些数就过了<br />
+思路有点臃肿<br />
+产生贡献的实际条件是区间包含</p>
+<h1 id="cf1442a"><a class="markdownIt-Anchor" href="#cf1442a"></a> cf1442A</h1>
+<p>秒切的低垂果实<br />
+刚写完环形山的我强的可怕（雾</p>
+<blockquote>
+<p>Sat</p>
+</blockquote>
+<h1 id="25新生赛复盘"><a class="markdownIt-Anchor" href="#25新生赛复盘"></a> 25新生赛复盘</h1>
+<h2 id="a-2"><a class="markdownIt-Anchor" href="#a-2"></a> A</h2>
+<p>当时上来就先写A，没有看后面有两道水题. 但其实A也是可写的</p>
+<a href="/DNblog/2026/12/13/CodeDrill/%E9%A2%98%E8%A7%A3/A-Ave%20Mujica/" title="A · Ave Mujica">A · Ave Mujica</a> 
+<h2 id="f"><a class="markdownIt-Anchor" href="#f"></a> F</h2>
+<p>带点细节的题目</p>
+<h2 id="i"><a class="markdownIt-Anchor" href="#i"></a> I</h2>
+<p>奶奶题<br />
+但是忘记对输入的n先取个模了<br />
+%%%</p>
+<h2 id="r"><a class="markdownIt-Anchor" href="#r"></a> R</h2>
+<p>进入补题环节<br />
+利用树的特点，处理删除的节点内部的影响时只看父节点</p>
+<h2 id="q"><a class="markdownIt-Anchor" href="#q"></a> Q</h2>
+<p>差分，但是要先倍长序列<br />
+观察后可以猜测结论</p>
+<h2 id="m"><a class="markdownIt-Anchor" href="#m"></a> M</h2>
+<p>没有看到所有格子都要走一遍。。。</p>
+<a href="/DNblog/2026/12/13/CodeDrill/%E9%A2%98%E8%A7%A3/M-%E6%99%AF%E8%89%B2/" title="M · 景色">M · 景色</a> 
+<h1 id="cf2294"><a class="markdownIt-Anchor" href="#cf2294"></a> cf2294</h1>
+<p>罚时爽吃</p>
+<h2 id="a-3"><a class="markdownIt-Anchor" href="#a-3"></a> A</h2>
+<p>留下的是连续相同前缀<br />
+判同直接从1开始了，漏掉了len=1的情况，WA++</p>
+<h2 id="b-2"><a class="markdownIt-Anchor" href="#b-2"></a> B</h2>
+<p>在上下界之内的都是可行的<br />
+神入这都写错了一版代码，WA++</p>
+<h2 id="c-2"><a class="markdownIt-Anchor" href="#c-2"></a> C</h2>
+<p>通过神秘小配凑之后弄出来(pre[n]+1)=(pre[i]+1)*(suf[j+1]+1)<br />
+然后居然当成拆因数来写了，真是路径依赖入脑了<br />
+随后又是急眼，没有看清题目中间段不为0，调半天<br />
+然后匆忙写个权值树状数组，发现根本不用<br />
+然后一堆负数忘记加abs<br />
+以及重复贡献的处理<br />
+最后以WA+=3结束C</p>
+<p>能用pre统一表示就不要用suf了</p>
+<blockquote>
+<p>Sun</p>
+</blockquote>
+<h1 id="cf2294d"><a class="markdownIt-Anchor" href="#cf2294d"></a> cf2294D</h1>
+<p>二进制取位没取好浪费生命<br />
+==优先级高于&amp;</p>
+<a href="/DNblog/2026/12/06/CodeDrill/%E9%A2%98%E8%A7%A3/cf2294D%E9%A2%98%E8%A7%A3/" title="cf2294D题解">cf2294D题解</a> 
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/DNblog/2026/11/28/CodeDrill/%E9%A2%98%E8%A7%A3/cf2289D%E9%A2%98%E8%A7%A3/" rel="prev" title="cf2289D题解">
+                  <i class="fa fa-angle-left"></i> cf2289D题解
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/DNblog/2026/12/01/CodeDrill/%E9%A2%98%E8%A7%A3/cf1526C2%E9%A2%98%E8%A7%A3/" rel="next" title="cf1526C2题解">
+                  cf1526C2题解 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">DN</span>
+  </div>
+  <div class="powered-by">Powered by <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a>
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="Back to top">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>
