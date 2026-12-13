@@ -5,7 +5,7 @@ categories:
   - 题解
 tags:
   - 树形dp
-  - 树上倍增
+  - 倍增
 ---
 
 # A · Ave Mujica
