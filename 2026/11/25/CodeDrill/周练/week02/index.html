@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/DNblog/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/DNblog/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/DNblog/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/DNblog/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/DNblog/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"dndimension.github.io","root":"/DNblog/","images":"/DNblog/images","scheme":"Muse","darkmode":true,"version":"8.27.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"}}</script><script src="/DNblog/js/config.js" defer></script>
+
+    <meta name="description" content="Mon   cf817D 单调栈维护最值区间的应用 要求区间极差的和。不难发现可以拆成两个求和 ∑(max⁡ai−min⁡ai)&#x3D;∑ai∗caimax−∑ai∗caimin\sum \left ( \max a_i - \min a_i  \right ) &#x3D;\sum a_i*c_{a_i max}-\sum a_i*c_{a_i min}∑(maxai​−minai​)&#x3D;∑ai​∗cai​ma">
+<meta property="og:type" content="article">
+<meta property="og:title" content="week02">
+<meta property="og:url" content="https://dndimension.github.io/DNblog/2026/11/25/CodeDrill/%E5%91%A8%E7%BB%83/week02/index.html">
+<meta property="og:site_name" content="DNblog">
+<meta property="og:description" content="Mon   cf817D 单调栈维护最值区间的应用 要求区间极差的和。不难发现可以拆成两个求和 ∑(max⁡ai−min⁡ai)&#x3D;∑ai∗caimax−∑ai∗caimin\sum \left ( \max a_i - \min a_i  \right ) &#x3D;\sum a_i*c_{a_i max}-\sum a_i*c_{a_i min}∑(maxai​−minai​)&#x3D;∑ai​∗cai​ma">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-11-25T18:39:08.000Z">
+<meta property="article:modified_time" content="2026-12-20T14:24:19.822Z">
+<meta property="article:author" content="DN">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://dndimension.github.io/DNblog/2026/11/25/CodeDrill/%E5%91%A8%E7%BB%83/week02/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"https://dndimension.github.io/DNblog/2026/11/25/CodeDrill/%E5%91%A8%E7%BB%83/week02/","path":"2026/11/25/CodeDrill/周练/week02/","title":"week02"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>week02 | DNblog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+<script src="/DNblog/js/utils.js" defer></script><script src="/DNblog/js/motion.js" defer></script><script src="/DNblog/js/sidebar.js" defer></script><script src="/DNblog/js/next-boot.js" defer></script>
+
+  
+
+
+
+
+
+
+  
+
+
+
+
+  
+
+  <script class="next-config" data-name="enableMath" type="application/json">false</script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" integrity="sha256-UF1fgpAiu3tPJN/uCqEUHNe7pnr+QR0SQDNfgglgtcM=" crossorigin="anonymous">
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/DNblog/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="Toggle navigation bar" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/DNblog/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">DNblog</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="Search" role="button">
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/DNblog/home/" rel="section"><i class="fa fa-home fa-fw"></i>Home</a></li><li class="menu-item menu-item-tags"><a href="/DNblog/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>Tags</a></li><li class="menu-item menu-item-categories"><a href="/DNblog/categories/" rel="section"><i class="fa fa-th fa-fw"></i>Categories</a></li><li class="menu-item menu-item-archives"><a href="/DNblog/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>Archives</a></li>
+  </ul>
+</nav>
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          Table of Contents
+        </li>
+        <li class="sidebar-nav-overview">
+          Overview
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#cf817d"><span class="nav-number">1.</span> <span class="nav-text"> cf817D</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#cf280b"><span class="nav-number">2.</span> <span class="nav-text"> cf280B</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#cf2248vp"><span class="nav-number">3.</span> <span class="nav-text"> cf2248(vp)</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#a"><span class="nav-number">3.1.</span> <span class="nav-text"> A</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#b"><span class="nav-number">3.2.</span> <span class="nav-text"> B</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#c"><span class="nav-number">3.3.</span> <span class="nav-text"> C</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#d"><span class="nav-number">3.4.</span> <span class="nav-text"> D</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#cf2246vp"><span class="nav-number">4.</span> <span class="nav-text"> cf2246(vp)</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#a-2"><span class="nav-number">4.1.</span> <span class="nav-text"> A</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#b-2"><span class="nav-number">4.2.</span> <span class="nav-text"> B</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#c-2"><span class="nav-number">4.3.</span> <span class="nav-text"> C</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#d-2"><span class="nav-number">4.4.</span> <span class="nav-text"> D</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#cf2246c"><span class="nav-number">5.</span> <span class="nav-text"> cf2246C</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#cf61e"><span class="nav-number">6.</span> <span class="nav-text"> cf61E</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#cf1620e"><span class="nav-number">7.</span> <span class="nav-text"> cf1620E</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#cf2292"><span class="nav-number">8.</span> <span class="nav-text"> cf2292</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#ab"><span class="nav-number">8.1.</span> <span class="nav-text"> A,B</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#c-3"><span class="nav-number">8.2.</span> <span class="nav-text"> C</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#d-3"><span class="nav-number">8.3.</span> <span class="nav-text"> D</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#e"><span class="nav-number">8.4.</span> <span class="nav-text"> E</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#cf2292d"><span class="nav-number">9.</span> <span class="nav-text"> cf2292D</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#cf2292e"><span class="nav-number">10.</span> <span class="nav-text"> cf2292E</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#cf2289d"><span class="nav-number">11.</span> <span class="nav-text"> cf2289D</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#cf1547f"><span class="nav-number">12.</span> <span class="nav-text"> cf1547F</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%A0%A1%E8%B5%9B%E7%83%AD%E8%BA%AB%E8%B5%9B"><span class="nav-number">13.</span> <span class="nav-text"> 校赛热身赛</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#f"><span class="nav-number">13.1.</span> <span class="nav-text"> F</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#i"><span class="nav-number">13.2.</span> <span class="nav-text"> I</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#r"><span class="nav-number">13.3.</span> <span class="nav-text"> R</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#a-3"><span class="nav-number">13.4.</span> <span class="nav-text"> A</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">DN</p>
+  <div class="site-description" itemprop="description">For Technical Learns</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/DNblog/archives/">
+          <span class="site-state-item-count">89</span>
+          <span class="site-state-item-name">posts</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/DNblog/categories/">
+        <span class="site-state-item-count">17</span>
+        <span class="site-state-item-name">categories</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/DNblog/tags/">
+        <span class="site-state-item-count">30</span>
+        <span class="site-state-item-name">tags</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="en">
+    <link itemprop="mainEntityOfPage" href="https://dndimension.github.io/DNblog/2026/11/25/CodeDrill/%E5%91%A8%E7%BB%83/week02/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/DNblog/images/avatar.gif">
+      <meta itemprop="name" content="DN">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="DNblog">
+      <meta itemprop="description" content="For Technical Learns">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="week02 | DNblog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          week02
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">Posted on</span>
+
+      <time title="Created: 2026-11-25 18:39:08" itemprop="dateCreated datePublished" datetime="2026-11-25T18:39:08+00:00">2026-11-25</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">Edited on</span>
+      <time title="Modified: 2026-12-20 14:24:19" itemprop="dateModified" datetime="2026-12-20T14:24:19+00:00">2026-12-20</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">In</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/DNblog/categories/CodeDrill/" itemprop="url" rel="index"><span itemprop="name">CodeDrill</span></a>
+        </span>
+          , 
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/DNblog/categories/CodeDrill/%E5%91%A8%E7%BB%83/" itemprop="url" rel="index"><span itemprop="name">周练</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>Mon</p>
+</blockquote>
+<h1 id="cf817d"><a class="markdownIt-Anchor" href="#cf817d"></a> cf817D</h1>
+<p>单调栈维护最值区间的应用<br />
+要求区间极差的和。不难发现可以拆成两个求和<br />
+<span class="katex"><span class="katex-mathml"><math><semantics><mrow><mo>∑</mo><mrow><mo fence="true">(</mo><mi>max</mi><mo>⁡</mo><msub><mi>a</mi><mi>i</mi></msub><mo>−</mo><mi>min</mi><mo>⁡</mo><msub><mi>a</mi><mi>i</mi></msub><mo fence="true">)</mo></mrow><mo>=</mo><mo>∑</mo><msub><mi>a</mi><mi>i</mi></msub><mo>∗</mo><msub><mi>c</mi><mrow><msub><mi>a</mi><mi>i</mi></msub><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><mo>−</mo><mo>∑</mo><msub><mi>a</mi><mi>i</mi></msub><mo>∗</mo><msub><mi>c</mi><mrow><msub><mi>a</mi><mi>i</mi></msub><mi>m</mi><mi>i</mi><mi>n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\sum \left ( \max a_i - \min a_i  \right ) =\sum a_i*c_{a_i max}-\sum a_i*c_{a_i min}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.00001em;vertical-align:-0.25001em;"></span><span class="mop op-symbol small-op" style="position:relative;top:-0.0000050000000000050004em;">∑</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">(</span><span class="mop">max</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord"><span class="mord mathdefault">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.31166399999999994em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mop">min</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord"><span class="mord mathdefault">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.31166399999999994em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;">)</span></span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:1.00001em;vertical-align:-0.25001em;"></span><span class="mop op-symbol small-op" style="position:relative;top:-0.0000050000000000050004em;">∑</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord"><span class="mord mathdefault">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.31166399999999994em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">∗</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:0.83343em;vertical-align:-0.2501em;"></span><span class="mord"><span class="mord mathdefault">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.15139199999999997em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathdefault mtight">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3280857142857143em;"><span style="top:-2.357em;margin-left:0em;margin-right:0.07142857142857144em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mathdefault mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span><span class="mord mathdefault mtight">m</span><span class="mord mathdefault mtight">a</span><span class="mord mathdefault mtight">x</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2501em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:1.00001em;vertical-align:-0.25001em;"></span><span class="mop op-symbol small-op" style="position:relative;top:-0.0000050000000000050004em;">∑</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord"><span class="mord mathdefault">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.31166399999999994em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">∗</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:0.68066em;vertical-align:-0.2501em;"></span><span class="mord"><span class="mord mathdefault">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.31166399999999994em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathdefault mtight">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3280857142857143em;"><span style="top:-2.357em;margin-left:0em;margin-right:0.07142857142857144em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mathdefault mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span><span class="mord mathdefault mtight">m</span><span class="mord mathdefault mtight">i</span><span class="mord mathdefault mtight">n</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2501em;"><span></span></span></span></span></span></span></span></span></span><br />
+然后就是套模板</p>
+<h1 id="cf280b"><a class="markdownIt-Anchor" href="#cf280b"></a> cf280B</h1>
+<p>单调栈维护区间最值的应用转个弯<br />
+要求访问区间的最大和次大值。因为这也是有单调性的，可以用单调栈维护<br />
+数组实现的单调栈，以便访问次大值<br />
+注意调用次大值的时机</p>
+<blockquote>
+<p>Tue</p>
+</blockquote>
+<h1 id="cf2248vp"><a class="markdownIt-Anchor" href="#cf2248vp"></a> cf2248(vp)</h1>
+<p>怎么比赛都只能做两个题了</p>
+<h2 id="a"><a class="markdownIt-Anchor" href="#a"></a> A</h2>
+<p>ez</p>
+<h2 id="b"><a class="markdownIt-Anchor" href="#b"></a> B</h2>
+<p>注意到(y+y)/(x+y)&lt;2，所以在k&gt;y之后，每个月贡献的答案是固定的，即y-x. 又因为y&lt;2e5，这部分枚举即可</p>
+<h2 id="c"><a class="markdownIt-Anchor" href="#c"></a> C</h2>
+<p>阴<br />
+题解根本看不懂，于是自己写了一篇</p>
+<a href="/DNblog/2026/11/25/CodeDrill/%E9%A2%98%E8%A7%A3/cf2260C%E9%A2%98%E8%A7%A3/" title="cf2260C题解">cf2260C题解</a>  
+<h2 id="d"><a class="markdownIt-Anchor" href="#d"></a> D</h2>
+<p>解1：注意到pre[i]填<span class="katex"><span class="katex-mathml"><math><semantics><mrow><mn>0</mn><mo separator="true">,</mo><mo>±</mo><mn>1</mn><mo separator="true">,</mo><mo>±</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">0,\pm 1,\pm 2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8388800000000001em;vertical-align:-0.19444em;"></span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord">±</span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord">±</span><span class="mord">2</span></span></span></span>是优的，奇数长度的区间正或负可以在端点填<span class="katex"><span class="katex-mathml"><math><semantics><mrow><mo>±</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\pm 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.72777em;vertical-align:-0.08333em;"></span><span class="mord">±</span><span class="mord">1</span></span></span></span>。 对于偶数长度，如果长度为2，两个端点必然有一个填<span class="katex"><span class="katex-mathml"><math><semantics><mrow><mo>±</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\pm 2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.72777em;vertical-align:-0.08333em;"></span><span class="mord">±</span><span class="mord">2</span></span></span></span>，否则可以以<span class="katex"><span class="katex-mathml"><math><semantics><mrow><mi>a</mi><mi>n</mi><mi>s</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">ans\ge 2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7719400000000001em;vertical-align:-0.13597em;"></span><span class="mord mathdefault">a</span><span class="mord mathdefault">n</span><span class="mord mathdefault">s</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">2</span></span></span></span>的代价，写某个pre=3来调整。注意写pre=3的情况的条件判定<br />
+-1情况显然<br />
+解2：注意到pre[i]的值域有限，考虑dp</p>
+<blockquote>
+<p>Wed</p>
+</blockquote>
+<h1 id="cf2246vp"><a class="markdownIt-Anchor" href="#cf2246vp"></a> cf2246(vp)</h1>
+<p>依旧2题仙人</p>
+<h2 id="a-2"><a class="markdownIt-Anchor" href="#a-2"></a> A</h2>
+<p>奇偶，签到题</p>
+<h2 id="b-2"><a class="markdownIt-Anchor" href="#b-2"></a> B</h2>
+<p>构造题放B，卡了一会<br />
+容易发现n=2时无解，当n$\ge<span class="katex"><span class="katex-mathml"><math><semantics><mrow><mn>4</mn><mi mathvariant="normal">，</mi><mi mathvariant="normal">令</mi></mrow><annotation encoding="application/x-tex">4，令</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">4</span><span class="mord cjk_fallback">，</span><span class="mord cjk_fallback">令</span></span></span></span>a_n=pre_{n-1}$，满足题意</p>
+<h2 id="c-2"><a class="markdownIt-Anchor" href="#c-2"></a> C</h2>
+<p>组合数学，但是注意力涣散<br />
+基本到了突破口，但是被dp的定式反噬了</p>
+<h2 id="d-2"><a class="markdownIt-Anchor" href="#d-2"></a> D</h2>
+<p>依旧D<span class="katex"><span class="katex-mathml"><math><semantics><mrow><mo>&lt;</mo></mrow><annotation encoding="application/x-tex">\lt</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="mrel">&lt;</span></span></span></span>C，但是就算多给20分钟也不一定能调出来<br />
+枚举2<sup>p</sup>，补齐所有数为k*2<sup>p</sup>，但是补齐之后还要考虑，可能加上若干个2<sup>p</sup>后，二进制位上的1会减少很多<br />
+一个数需要的步骤是popcnt(k)-bit(k)+1，i$\le$1e5，则步骤最多为33<br />
+于是只要枚举加上的数不超过33即可。时间复杂度O(n logn loglogn)</p>
+<blockquote>
+<p>Thu</p>
+</blockquote>
+<h1 id="cf2246c"><a class="markdownIt-Anchor" href="#cf2246c"></a> cf2246C</h1>
+<p>补题</p>
+<a href="/DNblog/2026/11/27/CodeDrill/%E9%A2%98%E8%A7%A3/cf2246C%E9%A2%98%E8%A7%A3/" title="cf2246C题解">cf2246C题解</a> 
+<blockquote>
+<p>Fri</p>
+</blockquote>
+<h1 id="cf61e"><a class="markdownIt-Anchor" href="#cf61e"></a> cf61E</h1>
+<p>逆序对加强版<br />
+一开始没注意到后面两个数也有顺序，用组合数然后挂了</p>
+<a href="/DNblog/2026/11/27/CodeDrill/%E9%A2%98%E8%A7%A3/cf61E%E9%A2%98%E8%A7%A3/" title="cf61E题解">cf61E题解</a> 
+<h1 id="cf1620e"><a class="markdownIt-Anchor" href="#cf1620e"></a> cf1620E</h1>
+<p>看似并查集的题不能用find…<br />
+由于所有替换操作需要对先前添加的数生效，因此倒着考虑，最后再倒着输出即可<br />
+设<span class="katex"><span class="katex-mathml"><math><semantics><mrow><msub><mi>r</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">r_v</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.58056em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathdefault" style="margin-right:0.02778em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.151392em;"><span style="top:-2.5500000000000003em;margin-left:-0.02778em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight" style="margin-right:0.03588em;">v</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>为v被替换成的值。一开始<span class="katex"><span class="katex-mathml"><math><semantics><mrow><msub><mi>r</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">r_v</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.58056em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathdefault" style="margin-right:0.02778em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.151392em;"><span style="top:-2.5500000000000003em;margin-left:-0.02778em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight" style="margin-right:0.03588em;">v</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>=v<br />
+由于倒着考虑，<span class="katex"><span class="katex-mathml"><math><semantics><mrow><msub><mi>r</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">r_v</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.58056em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathdefault" style="margin-right:0.02778em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.151392em;"><span style="top:-2.5500000000000003em;margin-left:-0.02778em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight" style="margin-right:0.03588em;">v</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>在所有时刻都已经指向被替换的数。由于可能存在环，不能用find再找<span class="katex"><span class="katex-mathml"><math><semantics><mrow><msub><mi>r</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">r_v</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.58056em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathdefault" style="margin-right:0.02778em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.151392em;"><span style="top:-2.5500000000000003em;margin-left:-0.02778em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight" style="margin-right:0.03588em;">v</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>的r，因为可能违反时序</p>
+<h1 id="cf2292"><a class="markdownIt-Anchor" href="#cf2292"></a> cf2292</h1>
+<p>div2卡第三题，div3卡第四题</p>
+<h2 id="ab"><a class="markdownIt-Anchor" href="#ab"></a> A,B</h2>
+<p>写完之后调了一会，码力有点下降了，容易在一些奇怪的地方写错</p>
+<h2 id="c-3"><a class="markdownIt-Anchor" href="#c-3"></a> C</h2>
+<p>分析可知</p>
+<h2 id="d-3"><a class="markdownIt-Anchor" href="#d-3"></a> D</h2>
+<p>被games干睡着了<br />
+按理说应该从终止局面往前推，但是不知道怎么处理产生的值和初始值为0的矛盾<br />
+没有找到合适的变量作为判据</p>
+<h2 id="e"><a class="markdownIt-Anchor" href="#e"></a> E</h2>
+<p>简单化了，赛时没有认真分析</p>
+<blockquote>
+<p>Sat</p>
+</blockquote>
+<h1 id="cf2292d"><a class="markdownIt-Anchor" href="#cf2292d"></a> cf2292D</h1>
+<a href="/DNblog/2026/11/28/CodeDrill/%E9%A2%98%E8%A7%A3/cf2292D%E9%A2%98%E8%A7%A3/" title="cf2292D题解">cf2292D题解</a> 
+<h1 id="cf2292e"><a class="markdownIt-Anchor" href="#cf2292e"></a> cf2292E</h1>
+<a href="/DNblog/2026/11/28/CodeDrill/%E9%A2%98%E8%A7%A3/cf2292E%E9%A2%98%E8%A7%A3/" title="cf2292E题解">cf2292E题解</a> 
+<h1 id="cf2289d"><a class="markdownIt-Anchor" href="#cf2289d"></a> cf2289D</h1>
+<p>补上一周的题<br />
+太吃注意力了<br />
+以及错误观察导致根本没上道</p>
+<a href="/DNblog/2026/11/28/CodeDrill/%E9%A2%98%E8%A7%A3/cf2289D%E9%A2%98%E8%A7%A3/" title="cf2289D题解">cf2289D题解</a> 
+<blockquote>
+<p>Sun</p>
+</blockquote>
+<h1 id="cf1547f"><a class="markdownIt-Anchor" href="#cf1547f"></a> cf1547F</h1>
+<p>很久没写的ST表<br />
+注意依赖关系，即步长循环和枚举循环的先后关系</p>
+<h1 id="校赛热身赛"><a class="markdownIt-Anchor" href="#校赛热身赛"></a> 校赛热身赛</h1>
+<p>被干飞了<br />
+上来开A（其实能写），50分钟无果（因为思路没验证，发现有问题之后太菜了也没修好）<br />
+然后看看榜，写了两个水题<br />
+和数个看起来能做的题目战一战，都没写出来<br />
+晚间做出了第三个题R</p>
+<h2 id="f"><a class="markdownIt-Anchor" href="#f"></a> F</h2>
+<p>也算是想了一会，发现当min,max之间的数删完之后（即min,max相邻之后），任何一个位置的数，先后跟mx,mn匹配，可以把这个位置与mx,mn位置之间的数全部删除<br />
+因此最终n最多为4，两个边缘+两个最值<br />
+再讨论最值在边缘的情况，以及<span class="katex"><span class="katex-mathml"><math><semantics><mrow><mi>m</mi><mi>x</mi><mo>=</mo><mo>=</mo><mi>m</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">mx==mn</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord mathdefault">m</span><span class="mord mathdefault">x</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span></span><span class="base"><span class="strut" style="height:0.36687em;vertical-align:0em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord mathdefault">m</span><span class="mord mathdefault">n</span></span></span></span>，以及<span class="katex"><span class="katex-mathml"><math><semantics><mrow><mi>n</mi><mo>=</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n==1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord mathdefault">n</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span></span><span class="base"><span class="strut" style="height:0.36687em;vertical-align:0em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">1</span></span></span></span>的情况</p>
+<h2 id="i"><a class="markdownIt-Anchor" href="#i"></a> I</h2>
+<p>纯水题，但是读进来的大数忘记先取模了，喜提罚时</p>
+<h2 id="r"><a class="markdownIt-Anchor" href="#r"></a> R</h2>
+<p>卡点：不需要枚举a[i]的所有邻居，只操作其父节点（先按深度sort保证父节点先删）</p>
+<h2 id="a-3"><a class="markdownIt-Anchor" href="#a-3"></a> A</h2>
+<p>不要太着急，先把式子推清楚<br />
+实现还行，复习LCA<br />
+求解每个query需要知道链上的点的一个max信息，这是可以用ST表维护的<br />
+不要以为树上倍增只有求LCA，早上写过的稀疏表下午就反过来拷打我</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/DNblog/2026/11/17/CodeDrill/%E5%91%A8%E7%BB%83/week01/" rel="prev" title="week01">
+                  <i class="fa fa-angle-left"></i> week01
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/DNblog/2026/11/25/CodeDrill/%E9%A2%98%E8%A7%A3/cf2260C%E9%A2%98%E8%A7%A3/" rel="next" title="cf2260C题解">
+                  cf2260C题解 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">DN</span>
+  </div>
+  <div class="powered-by">Powered by <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a>
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="Back to top">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/DNblog/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/DNblog/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/DNblog/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/DNblog/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/DNblog/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"dndimension.github.io","root":"/DNblog/","images":"/DNblog/images","scheme":"Muse","darkmode":true,"version":"8.27.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"}}</script><script src="/DNblog/js/config.js" defer></script>
+
+    <meta name="description" content="Mon   cf1455D 不知道为什么n给这么小 一个位置最多进行一次交换，这次交换要保证前面的都已经有序. 因此交换的i是递增的，而且必须从第一个大于x的位置开始交换（如果需要交换 跳过不大于x的ai的时候忘记取等了。。。  cf1353D 水题again 按题意用优先队列模拟生成区间即可  cf1375D O(n2)水过 按题意模拟即可  cf1375C 顺便看看C 思维题，得出结论后代码">
+<meta property="og:type" content="article">
+<meta property="og:title" content="week04">
+<meta property="og:url" content="https://dndimension.github.io/DNblog/2026/12/07/CodeDrill/%E5%91%A8%E7%BB%83/week04/index.html">
+<meta property="og:site_name" content="DNblog">
+<meta property="og:description" content="Mon   cf1455D 不知道为什么n给这么小 一个位置最多进行一次交换，这次交换要保证前面的都已经有序. 因此交换的i是递增的，而且必须从第一个大于x的位置开始交换（如果需要交换 跳过不大于x的ai的时候忘记取等了。。。  cf1353D 水题again 按题意用优先队列模拟生成区间即可  cf1375D O(n2)水过 按题意模拟即可  cf1375C 顺便看看C 思维题，得出结论后代码">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-07T18:43:34.000Z">
+<meta property="article:modified_time" content="2026-12-20T14:24:19.822Z">
+<meta property="article:author" content="DN">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://dndimension.github.io/DNblog/2026/12/07/CodeDrill/%E5%91%A8%E7%BB%83/week04/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"https://dndimension.github.io/DNblog/2026/12/07/CodeDrill/%E5%91%A8%E7%BB%83/week04/","path":"2026/12/07/CodeDrill/周练/week04/","title":"week04"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>week04 | DNblog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+<script src="/DNblog/js/utils.js" defer></script><script src="/DNblog/js/motion.js" defer></script><script src="/DNblog/js/sidebar.js" defer></script><script src="/DNblog/js/next-boot.js" defer></script>
+
+  
+
+
+
+
+
+
+  
+
+
+
+
+  
+
+  <script class="next-config" data-name="enableMath" type="application/json">false</script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" integrity="sha256-UF1fgpAiu3tPJN/uCqEUHNe7pnr+QR0SQDNfgglgtcM=" crossorigin="anonymous">
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/DNblog/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="Toggle navigation bar" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/DNblog/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">DNblog</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="Search" role="button">
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/DNblog/home/" rel="section"><i class="fa fa-home fa-fw"></i>Home</a></li><li class="menu-item menu-item-tags"><a href="/DNblog/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>Tags</a></li><li class="menu-item menu-item-categories"><a href="/DNblog/categories/" rel="section"><i class="fa fa-th fa-fw"></i>Categories</a></li><li class="menu-item menu-item-archives"><a href="/DNblog/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>Archives</a></li>
+  </ul>
+</nav>
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          Table of Contents
+        </li>
+        <li class="sidebar-nav-overview">
+          Overview
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#cf1455d"><span class="nav-number">1.</span> <span class="nav-text"> cf1455D</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#cf1353d"><span class="nav-number">2.</span> <span class="nav-text"> cf1353D</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#cf1375d"><span class="nav-number">3.</span> <span class="nav-text"> cf1375D</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#cf1375c"><span class="nav-number">4.</span> <span class="nav-text"> cf1375C</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#cf1352g"><span class="nav-number">5.</span> <span class="nav-text"> cf1352G</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#cf2113c"><span class="nav-number">6.</span> <span class="nav-text"> cf2113C</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#cf2122c"><span class="nav-number">7.</span> <span class="nav-text"> cf2122C</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#cf1368d"><span class="nav-number">8.</span> <span class="nav-text"> cf1368D</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#cf1367d"><span class="nav-number">9.</span> <span class="nav-text"> cf1367D</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#cf2241e"><span class="nav-number">10.</span> <span class="nav-text"> cf2241E</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#cf1396a"><span class="nav-number">11.</span> <span class="nav-text"> cf1396A</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#cf1400b"><span class="nav-number">12.</span> <span class="nav-text"> cf1400B</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#cf2257vp"><span class="nav-number">13.</span> <span class="nav-text"> cf2257(vp)</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#a"><span class="nav-number">13.1.</span> <span class="nav-text"> A</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#b"><span class="nav-number">13.2.</span> <span class="nav-text"> B</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#c"><span class="nav-number">13.3.</span> <span class="nav-text"> C</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#d"><span class="nav-number">13.4.</span> <span class="nav-text"> D</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#cf2259vp"><span class="nav-number">14.</span> <span class="nav-text"> cf2259(vp)</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#abc"><span class="nav-number">14.1.</span> <span class="nav-text"> A,B,C</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#d-2"><span class="nav-number">14.2.</span> <span class="nav-text"> D</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#e"><span class="nav-number">14.3.</span> <span class="nav-text"> E</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#f"><span class="nav-number">14.4.</span> <span class="nav-text"> F</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#cf2264"><span class="nav-number">15.</span> <span class="nav-text"> cf2264</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#a-2"><span class="nav-number">15.1.</span> <span class="nav-text"> A</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#b-2"><span class="nav-number">15.2.</span> <span class="nav-text"> B</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#c-2"><span class="nav-number">15.3.</span> <span class="nav-text"> C</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#cf2295"><span class="nav-number">16.</span> <span class="nav-text"> cf2295</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#a-3"><span class="nav-number">16.1.</span> <span class="nav-text"> A</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#b-3"><span class="nav-number">16.2.</span> <span class="nav-text"> B</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#c-3"><span class="nav-number">16.3.</span> <span class="nav-text"> C</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#d-3"><span class="nav-number">16.4.</span> <span class="nav-text"> D</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#e-2"><span class="nav-number">16.5.</span> <span class="nav-text"> E</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#cf2295f"><span class="nav-number">17.</span> <span class="nav-text"> cf2295F</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#cf2275b"><span class="nav-number">18.</span> <span class="nav-text"> cf2275B</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#cf2264c"><span class="nav-number">19.</span> <span class="nav-text"> cf2264C</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">DN</p>
+  <div class="site-description" itemprop="description">For Technical Learns</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/DNblog/archives/">
+          <span class="site-state-item-count">89</span>
+          <span class="site-state-item-name">posts</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/DNblog/categories/">
+        <span class="site-state-item-count">17</span>
+        <span class="site-state-item-name">categories</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/DNblog/tags/">
+        <span class="site-state-item-count">30</span>
+        <span class="site-state-item-name">tags</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="en">
+    <link itemprop="mainEntityOfPage" href="https://dndimension.github.io/DNblog/2026/12/07/CodeDrill/%E5%91%A8%E7%BB%83/week04/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/DNblog/images/avatar.gif">
+      <meta itemprop="name" content="DN">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="DNblog">
+      <meta itemprop="description" content="For Technical Learns">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="week04 | DNblog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          week04
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">Posted on</span>
+
+      <time title="Created: 2026-12-07 18:43:34" itemprop="dateCreated datePublished" datetime="2026-12-07T18:43:34+00:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">Edited on</span>
+      <time title="Modified: 2026-12-20 14:24:19" itemprop="dateModified" datetime="2026-12-20T14:24:19+00:00">2026-12-20</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">In</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/DNblog/categories/CodeDrill/" itemprop="url" rel="index"><span itemprop="name">CodeDrill</span></a>
+        </span>
+          , 
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/DNblog/categories/CodeDrill/%E5%91%A8%E7%BB%83/" itemprop="url" rel="index"><span itemprop="name">周练</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>Mon</p>
+</blockquote>
+<h1 id="cf1455d"><a class="markdownIt-Anchor" href="#cf1455d"></a> cf1455D</h1>
+<p>不知道为什么n给这么小<br />
+一个位置最多进行一次交换，这次交换要保证前面的都已经有序. 因此交换的i是递增的，而且必须从第一个大于x的位置开始交换（如果需要交换<br />
+跳过不大于x的a<sub>i</sub>的时候忘记取等了。。。</p>
+<h1 id="cf1353d"><a class="markdownIt-Anchor" href="#cf1353d"></a> cf1353D</h1>
+<p>水题again<br />
+按题意用优先队列模拟生成区间即可</p>
+<h1 id="cf1375d"><a class="markdownIt-Anchor" href="#cf1375d"></a> cf1375D</h1>
+<p>O(n<sup>2</sup>)水过<br />
+按题意模拟即可</p>
+<h1 id="cf1375c"><a class="markdownIt-Anchor" href="#cf1375c"></a> cf1375C</h1>
+<p>顺便看看C<br />
+思维题，得出结论后代码约为滚木</p>
+<blockquote>
+<p>Tue</p>
+</blockquote>
+<h1 id="cf1352g"><a class="markdownIt-Anchor" href="#cf1352g"></a> cf1352G</h1>
+<p>构造</p>
+<h1 id="cf2113c"><a class="markdownIt-Anchor" href="#cf2113c"></a> cf2113C</h1>
+<p>mc好评<br />
+容易发现，没有被第一次爆炸摧毁的gold都是可获得的，只要最小化第一次爆炸摧毁的gold数即可<br />
+二维前缀和</p>
+<h1 id="cf2122c"><a class="markdownIt-Anchor" href="#cf2122c"></a> cf2122C</h1>
+<p>开始以为按x,y和为权可以用排序做，但是发现会出现x,y差才贡献的情况<br />
+实际上这题x,y不是关联的，更多是独立贡献的</p>
+<a href="/DNblog/2026/12/08/CodeDrill/%E9%A2%98%E8%A7%A3/cf2122C%E9%A2%98%E8%A7%A3/" title="cf2122C题解">cf2122C题解</a> 
+<h1 id="cf1368d"><a class="markdownIt-Anchor" href="#cf1368d"></a> cf1368D</h1>
+<p>对于operation(i,j):<br />
+<span class="katex"><span class="katex-mathml"><math><semantics><mrow><msub><mi>a</mi><mi>i</mi></msub><mo>:</mo><mo>=</mo><msub><mi>a</mi><mi>i</mi></msub><mi>O</mi><mi>R</mi><msub><mi>a</mi><mi>j</mi></msub><mo separator="true">,</mo><msub><mi>a</mi><mi>j</mi></msub><mo>:</mo><mo>=</mo><msub><mi>a</mi><mi>i</mi></msub><mi>A</mi><mi>N</mi><mi>D</mi><msub><mi>a</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">a_i:=a_i OR a_j,a_j:=a_i AND a_j</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.58056em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathdefault">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.31166399999999994em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">:</span></span><span class="base"><span class="strut" style="height:0.36687em;vertical-align:0em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:0.969438em;vertical-align:-0.286108em;"></span><span class="mord"><span class="mord mathdefault">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.31166399999999994em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathdefault" style="margin-right:0.02778em;">O</span><span class="mord mathdefault" style="margin-right:0.00773em;">R</span><span class="mord"><span class="mord mathdefault">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.311664em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight" style="margin-right:0.05724em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.286108em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord"><span class="mord mathdefault">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.311664em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight" style="margin-right:0.05724em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.286108em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">:</span></span><span class="base"><span class="strut" style="height:0.36687em;vertical-align:0em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:0.969438em;vertical-align:-0.286108em;"></span><span class="mord"><span class="mord mathdefault">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.31166399999999994em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathdefault">A</span><span class="mord mathdefault" style="margin-right:0.10903em;">N</span><span class="mord mathdefault" style="margin-right:0.02778em;">D</span><span class="mord"><span class="mord mathdefault">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.311664em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight" style="margin-right:0.05724em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.286108em;"><span></span></span></span></span></span></span></span></span></span>,simultaneously<br />
+可以发现等价于:<br />
+<span class="katex"><span class="katex-mathml"><math><semantics><mrow><msub><mi>a</mi><mi>i</mi></msub><mo>+</mo><mo>=</mo><msub><mi>a</mi><mi>i</mi></msub><mi>X</mi><mi>O</mi><mi>R</mi><msub><mi>a</mi><mi>j</mi></msub><mo separator="true">,</mo><msub><mi>a</mi><mi>j</mi></msub><mo>−</mo><mo>=</mo><msub><mi>a</mi><mi>i</mi></msub><mi>x</mi><mi>o</mi><mi>r</mi><msub><mi>a</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">a_i+=a_i XOR a_j,a_j-=a_i xor a_j</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.73333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathdefault">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.31166399999999994em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">+</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:0.969438em;vertical-align:-0.286108em;"></span><span class="mord"><span class="mord mathdefault">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.31166399999999994em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathdefault" style="margin-right:0.07847em;">X</span><span class="mord mathdefault" style="margin-right:0.02778em;">O</span><span class="mord mathdefault" style="margin-right:0.00773em;">R</span><span class="mord"><span class="mord mathdefault">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.311664em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight" style="margin-right:0.05724em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.286108em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord"><span class="mord mathdefault">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.311664em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight" style="margin-right:0.05724em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.286108em;"><span></span></span></span></span></span></span><span class="mord">−</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:0.716668em;vertical-align:-0.286108em;"></span><span class="mord"><span class="mord mathdefault">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.31166399999999994em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathdefault">x</span><span class="mord mathdefault">o</span><span class="mord mathdefault" style="margin-right:0.02778em;">r</span><span class="mord"><span class="mord mathdefault">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.311664em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight" style="margin-right:0.05724em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.286108em;"><span></span></span></span></span></span></span></span></span></span><br />
+因此<span class="katex"><span class="katex-mathml"><math><semantics><mrow><msub><mi>a</mi><mi>i</mi></msub><mo>+</mo><msub><mi>a</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">a_i+a_j</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.73333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathdefault">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.31166399999999994em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:0.716668em;vertical-align:-0.286108em;"></span><span class="mord"><span class="mord mathdefault">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.311664em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight" style="margin-right:0.05724em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.286108em;"><span></span></span></span></span></span></span></span></span></span>一定，操作相当于重新分配二进制位<br />
+根据不等式知识，差异越大，平方和越大<br />
+因此尽可能凑满二进制位</p>
+<h1 id="cf1367d"><a class="markdownIt-Anchor" href="#cf1367d"></a> cf1367D</h1>
+<p>O(n<sup>2</sup>)可解，但是想要找到更优的复杂度，发了会儿懵<br />
+从0入手，其他点可以O(n) check<br />
+对一个处理完的点，立即更新对其他点的影响，不要留着吃灰然后在后面每次都参与计算<br />
+一次统计完所有的0，不然区分状态很麻烦<br />
+容易发现，从z到a，取第一个合法的，不劣</p>
+<blockquote>
+<p>Wed</p>
+</blockquote>
+<h1 id="cf2241e"><a class="markdownIt-Anchor" href="#cf2241e"></a> cf2241E</h1>
+<p>太久没写树的题目，nx和to都忘记开两倍了<br />
+cf把RE显示成MLE，导致调了半天</p>
+<a href="/DNblog/2026/12/09/CodeDrill/%E9%A2%98%E8%A7%A3/cf2241E%E9%A2%98%E8%A7%A3/" title="cf2241E题解">cf2241E题解</a> 
+<h1 id="cf1396a"><a class="markdownIt-Anchor" href="#cf1396a"></a> cf1396A</h1>
+<p>利用<span class="katex"><span class="katex-mathml"><math><semantics><mrow><mi>x</mi><mo>+</mo><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mi>x</mi><mo>=</mo><mi>n</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">x+(n-1)x=nx</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.66666em;vertical-align:-0.08333em;"></span><span class="mord mathdefault">x</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathdefault">n</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span><span class="mord mathdefault">x</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord mathdefault">n</span><span class="mord mathdefault">x</span></span></span></span>进行构造</p>
+<h1 id="cf1400b"><a class="markdownIt-Anchor" href="#cf1400b"></a> cf1400B</h1>
+<p>水题</p>
+<h1 id="cf2257vp"><a class="markdownIt-Anchor" href="#cf2257vp"></a> cf2257(vp)</h1>
+<p>bvvd什么神鬼round</p>
+<h2 id="a"><a class="markdownIt-Anchor" href="#a"></a> A</h2>
+<p>数据没读完就break了，喜提两发罚时</p>
+<h2 id="b"><a class="markdownIt-Anchor" href="#b"></a> B</h2>
+<p>pure implementation</p>
+<h2 id="c"><a class="markdownIt-Anchor" href="#c"></a> C</h2>
+<p>很难相信就是在m-1个dam前放cam，何意义题目</p>
+<h2 id="d"><a class="markdownIt-Anchor" href="#d"></a> D</h2>
+<p>n的可重质因子的数量之和是logn的，但n的因子数量和不是logn的，一开始弄混了写了个暴力。。。<br />
+然后急眼了，总是出现交叉部分没法处理<br />
+赛后发现分开讨论q(x,y)答案为x*y和非x*y的情况就好了，后者可以在x,y上分别减去后缀</p>
+<blockquote>
+<p>Thu</p>
+</blockquote>
+<h1 id="cf2259vp"><a class="markdownIt-Anchor" href="#cf2259vp"></a> cf2259(vp)</h1>
+<p>表现分更低的来了</p>
+<h2 id="abc"><a class="markdownIt-Anchor" href="#abc"></a> A,B,C</h2>
+<p>签到</p>
+<h2 id="d-2"><a class="markdownIt-Anchor" href="#d-2"></a> D</h2>
+<p>贪心，但是策略太低劣了<br />
+分了太多情况导致代码复杂度不低<br />
+加上有情况没有弄清楚WA*2<br />
+只要关注不增的可重集数量即可</p>
+<h2 id="e"><a class="markdownIt-Anchor" href="#e"></a> E</h2>
+<p>%%%<br />
+正难则反，b到底取哪一边是难以判定的，但是区间内部不能有0是确定的</p>
+<h2 id="f"><a class="markdownIt-Anchor" href="#f"></a> F</h2>
+<p>手搓链表搓半天发现模拟错了<br />
+冒泡排序只模拟了一部分，忘记后面一部分了. 导致元素移到了中间<br />
+把整个过程跑完实际上就是把一个元素从一端移到另一端，直接操作端点即可</p>
+<blockquote>
+<p>Fri</p>
+</blockquote>
+<h1 id="cf2264"><a class="markdownIt-Anchor" href="#cf2264"></a> cf2264</h1>
+<p>做着玩<br />
+神入数学round</p>
+<h2 id="a-2"><a class="markdownIt-Anchor" href="#a-2"></a> A</h2>
+<p>模拟</p>
+<h2 id="b-2"><a class="markdownIt-Anchor" href="#b-2"></a> B</h2>
+<p>在同一个坑里面摔两次</p>
+<h2 id="c-2"><a class="markdownIt-Anchor" href="#c-2"></a> C</h2>
+<p>神秘推式子吓哭了</p>
+<h1 id="cf2295"><a class="markdownIt-Anchor" href="#cf2295"></a> cf2295</h1>
+<p>终于开始上分</p>
+<h2 id="a-3"><a class="markdownIt-Anchor" href="#a-3"></a> A</h2>
+<p>模数</p>
+<h2 id="b-3"><a class="markdownIt-Anchor" href="#b-3"></a> B</h2>
+<p>模拟</p>
+<h2 id="c-3"><a class="markdownIt-Anchor" href="#c-3"></a> C</h2>
+<p>虽然推出来在有1的情况下乘操作结果不大于加操作，但是下意识只考虑了x=1的情况，得出乘的最坏结果也不超过不操作，因此仍然先考虑加的错误结论<br />
+在<span class="katex"><span class="katex-mathml"><math><semantics><mrow><msub><mi>a</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">a_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.58056em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathdefault">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.31166399999999994em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>为1，x不为1的情况下，梯度是不操作，乘，加<br />
+因此还是要取min<br />
+WA了一发又卡了一会</p>
+<h2 id="d-3"><a class="markdownIt-Anchor" href="#d-3"></a> D</h2>
+<p>注意到当前位置不能再经过已经不在水平或竖直其一方向上共线的点了<br />
+以及<span class="katex"><span class="katex-mathml"><math><semantics><mrow><msup><mn>2</mn><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msup><mo>&gt;</mo><mo>∑</mo><msup><mn>2</mn><mi>i</mi></msup></mrow><annotation encoding="application/x-tex">2^{i+1}&gt;\sum 2^i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.863764em;vertical-align:-0.0391em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.824664em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathdefault mtight">i</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:1.074674em;vertical-align:-0.25001em;"></span><span class="mop op-symbol small-op" style="position:relative;top:-0.0000050000000000050004em;">∑</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.824664em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathdefault mtight">i</span></span></span></span></span></span></span></span></span></span></span>，即平行坐标轴共线的点全部可以经过，维护这个量即可</p>
+<h2 id="e-2"><a class="markdownIt-Anchor" href="#e-2"></a> E</h2>
+<p>一开始没看到是有向边<br />
+只能从小因数转移到大因数，暴力dp即可<br />
+不小心又写出TN代码了<br />
+又来一发罚时</p>
+<blockquote>
+<p>Sat</p>
+</blockquote>
+<p>打完比赛考四级，考完四级就补题</p>
+<h1 id="cf2295f"><a class="markdownIt-Anchor" href="#cf2295f"></a> cf2295F</h1>
+<p>题面还没看清楚，是从S跳不是跳到S，不需要反向<br />
+脑子好痒要长东西了<br />
+清空STL牢实用not empty+pop<br />
+该判空判空，不知道又会出什么神奇RE<br />
+vector怎么这么多臭毛病。。。<br />
+<em><mark>vector迭代器在遍历的数组扩充时会失效</mark></em><br />
+最短路注意vis判断时机</p>
+<a href="/DNblog/2026/12/13/CodeDrill/%E9%A2%98%E8%A7%A3/cf2295F%E9%A2%98%E8%A7%A3/" title="cf2295F题解">cf2295F题解</a> 
+<blockquote>
+<p>Sun</p>
+</blockquote>
+<p>大模拟毁了我的CSP认证，T4还有30分没骗到<br />
+T2无脑暴力都有80，，梯度设计感人</p>
+<h1 id="cf2275b"><a class="markdownIt-Anchor" href="#cf2275b"></a> cf2275B</h1>
+<p>切一道水题签到cf</p>
+<h1 id="cf2264c"><a class="markdownIt-Anchor" href="#cf2264c"></a> cf2264C</h1>
+<p>生成树吓哭了<br />
+处理溢出吓哭了</p>
+<a href="/DNblog/2026/12/14/CodeDrill/%E9%A2%98%E8%A7%A3/cf2264C%E9%A2%98%E8%A7%A3/" title="cf2264C题解">cf2264C题解</a> 
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/DNblog/2026/12/07/CodeDrill/%E9%A2%98%E8%A7%A3/cf2267D%E9%A2%98%E8%A7%A3/" rel="prev" title="cf2267D题解">
+                  <i class="fa fa-angle-left"></i> cf2267D题解
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/DNblog/2026/12/08/CodeDrill/%E9%A2%98%E8%A7%A3/cf2122C%E9%A2%98%E8%A7%A3/" rel="next" title="cf2122C题解">
+                  cf2122C题解 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">DN</span>
+  </div>
+  <div class="powered-by">Powered by <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a>
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="Back to top">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>
