@@ -2,6 +2,7 @@
 title: 阅读oiwiki_dp部分
 categories:
   - CodeDrill
+  - warmup
   - 能力提升综合题单
   - 动态规划
 date: 2026-07-27 18:23:02
